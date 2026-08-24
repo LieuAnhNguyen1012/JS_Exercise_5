@@ -219,6 +219,197 @@ select {
   font-weight: 700;
 }
 
+/* BÀI 2: TÍNH TIỀN ĐIỆN */
+
+.exercise-electricity {
+  padding-top: 0;
+}
+
+.exercise-electricity .exercise-content h2 span {
+  background: #f59e0b;
+}
+
+.electricity-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+  gap: 30px;
+  align-items: start;
+}
+
+/* BẢNG GIÁ ĐIỆN */
+
+.electricity-price-list {
+  padding: 22px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 14px;
+}
+
+.electricity-price-list h3 {
+  margin-bottom: 16px;
+  color: #92400e;
+  font-size: 20px;
+}
+
+.electricity-price-list ul {
+  list-style: none;
+}
+
+.electricity-price-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 11px 0;
+  color: #78350f;
+  border-bottom: 1px solid #fde68a;
+}
+
+.electricity-price-list li:last-child {
+  border-bottom: none;
+}
+
+.electricity-price-list strong {
+  color: #b45309;
+  white-space: nowrap;
+}
+
+/* BUTTON */
+
+.exercise-electricity .exercise-button {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+}
+
+.exercise-electricity .exercise-button:hover {
+  box-shadow: 0 10px 20px rgba(245, 158, 11, 0.25);
+}
+
+/* RESULT */
+
+.exercise-electricity .exercise-result {
+  color: #92400e;
+  background: #fffbeb;
+  border-left-color: #f59e0b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .electricity-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .electricity-price-list {
+    padding: 18px;
+  }
+}
+
+/* BÀI 3: THUẾ THU NHẬP CÁ NHÂN */
+
+.exercise-tax {
+  padding-top: 0;
+}
+
+.exercise-tax .exercise-content h2 span {
+  background: #7c3aed;
+}
+
+/* CÔNG THỨC */
+
+.tax-formula {
+  margin-bottom: 25px;
+  padding: 15px 18px;
+  color: #6b21a8;
+  background: #faf5ff;
+  border-left: 5px solid #7c3aed;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* LAYOUT */
+
+.tax-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
+  gap: 30px;
+  align-items: start;
+}
+
+/* BẢNG THUẾ */
+
+.tax-rate-table {
+  overflow-x: auto;
+}
+
+.tax-rate-table h3 {
+  margin-bottom: 15px;
+  color: #581c87;
+  font-size: 20px;
+}
+
+.tax-rate-table table {
+  width: 100%;
+  min-width: 430px;
+  border-collapse: collapse;
+}
+
+.tax-rate-table th,
+.tax-rate-table td {
+  padding: 11px 14px;
+  border: 1px solid #e9d5ff;
+  text-align: left;
+}
+
+.tax-rate-table th {
+  color: #ffffff;
+  background: #7c3aed;
+}
+
+.tax-rate-table th:last-child,
+.tax-rate-table td:last-child {
+  width: 110px;
+  text-align: center;
+}
+
+.tax-rate-table tbody tr:nth-child(odd) {
+  background: #faf5ff;
+}
+
+.tax-rate-table tbody tr:nth-child(even) {
+  background: #ffffff;
+}
+
+/* BUTTON */
+
+.exercise-tax .exercise-button {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+}
+
+.exercise-tax .exercise-button:hover {
+  box-shadow: 0 10px 20px rgba(124, 58, 237, 0.25);
+}
+
+/* RESULT */
+
+.exercise-tax .exercise-result {
+  color: #6b21a8;
+  background: #faf5ff;
+  border-left-color: #7c3aed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .tax-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .tax-formula {
+    font-size: 14px;
+  }
+}
+
 /* BACK TO TOP */
 
 .back-to-top {

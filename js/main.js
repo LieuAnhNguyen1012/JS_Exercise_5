@@ -167,30 +167,118 @@ document.getElementById("btnTinhTienDien").onclick = function (event) {
     " VNĐ";
 };
 
+// BÀI 3: TÍNH THUẾ THU NHẬP CÁ NHÂN
+function tinhThueTheoBac(thuNhapChiuThue) {
+  var tienThue = 0;
 
+  if (thuNhapChiuThue <= 0) {
+    tienThue = 0;
+  } else if (thuNhapChiuThue <= 60000000) {
+    tienThue = thuNhapChiuThue * 0.05;
+  } else if (thuNhapChiuThue <= 120000000) {
+    tienThue = 60000000 * 0.05 + (thuNhapChiuThue - 60000000) * 0.1;
+  } else if (thuNhapChiuThue <= 210000000) {
+    tienThue =
+      60000000 * 0.05 + 60000000 * 0.1 + (thuNhapChiuThue - 120000000) * 0.15;
+  } else if (thuNhapChiuThue <= 384000000) {
+    tienThue =
+      60000000 * 0.05 +
+      60000000 * 0.1 +
+      90000000 * 0.15 +
+      (thuNhapChiuThue - 210000000) * 0.2;
+  } else if (thuNhapChiuThue <= 624000000) {
+    tienThue =
+      60000000 * 0.05 +
+      60000000 * 0.1 +
+      90000000 * 0.15 +
+      174000000 * 0.2 +
+      (thuNhapChiuThue - 384000000) * 0.25;
+  } else if (thuNhapChiuThue <= 960000000) {
+    tienThue =
+      60000000 * 0.05 +
+      60000000 * 0.1 +
+      90000000 * 0.15 +
+      174000000 * 0.2 +
+      240000000 * 0.25 +
+      (thuNhapChiuThue - 624000000) * 0.3;
+  } else {
+    tienThue =
+      60000000 * 0.05 +
+      60000000 * 0.1 +
+      90000000 * 0.15 +
+      174000000 * 0.2 +
+      240000000 * 0.25 +
+      336000000 * 0.3 +
+      (thuNhapChiuThue - 960000000) * 0.35;
+  }
 
+  return tienThue;
+}
 
+document.getElementById("btnTinhThueThuNhap").onclick = function (event) {
+  event.preventDefault();
 
+  var hoTen = document.getElementById("txtHoTenThue").value.trim();
 
+  var tongThuNhapInput = document.getElementById("txtTongThuNhapNam").value;
 
+  var soNguoiPhuThuocInput =
+    document.getElementById("txtSoNguoiPhuThuoc").value;
 
+  var tongThuNhap = Number(tongThuNhapInput);
+  var soNguoiPhuThuoc = Number(soNguoiPhuThuocInput);
 
+  var ketQuaElement = document.getElementById("txtKetQuaThueThuNhap");
 
+  if (hoTen === "") {
+    ketQuaElement.innerHTML = "Vui lòng nhập họ tên.";
+    return;
+  }
 
+  if (tongThuNhapInput === "" || isNaN(tongThuNhap) || tongThuNhap < 0) {
+    ketQuaElement.innerHTML = "Tổng thu nhập không hợp lệ.";
+    return;
+  }
 
+  if (
+    soNguoiPhuThuocInput === "" ||
+    isNaN(soNguoiPhuThuoc) ||
+    soNguoiPhuThuoc < 0 ||
+    !Number.isInteger(soNguoiPhuThuoc)
+  ) {
+    ketQuaElement.innerHTML = "Số người phụ thuộc không hợp lệ.";
+    return;
+  }
 
+  var thuNhapChiuThue = tongThuNhap - 4000000 - soNguoiPhuThuoc * 1600000;
 
+  if (thuNhapChiuThue < 0) {
+    thuNhapChiuThue = 0;
+  }
 
+  var tienThue = tinhThueTheoBac(thuNhapChiuThue);
 
+  var thuNhapDaDinhDang = new Intl.NumberFormat("vi-VN").format(
+    thuNhapChiuThue,
+  );
 
+  var tienThueDaDinhDang = new Intl.NumberFormat("vi-VN").format(
+    Math.round(tienThue),
+  );
 
+  console.log("Họ tên:", hoTen);
+  console.log("Thu nhập chịu thuế:", thuNhapChiuThue);
+  console.log("Thuế phải trả:", tienThue);
 
-
-
-
-
-
-
+  ketQuaElement.innerHTML =
+    "Họ tên: " +
+    hoTen +
+    " | Thu nhập chịu thuế: " +
+    thuNhapDaDinhDang +
+    " VNĐ | Thuế phải trả: " +
+    tienThueDaDinhDang +
+    " VNĐ";
+};
 
 // NÚT TRỞ VỀ ĐẦU TRANG
 

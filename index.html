@@ -255,6 +255,130 @@
       </div>
     </section>
 
+    <!-- Bài tập 3: Tính thuế thu nhập cá nhân -->
+    <section class="exercise exercise-tax">
+      <div class="container">
+        <div class="exercise-content">
+          <h2>
+            <span>03</span>
+            Tính thuế thu nhập cá nhân
+          </h2>
+
+          <p class="exercise-instruction">
+            Nhập thông tin cá nhân để tính số thuế thu nhập phải trả.
+          </p>
+
+          <div class="tax-formula">
+            Thu nhập chịu thuế = Tổng thu nhập năm − 4.000.000 − Số người phụ
+            thuộc × 1.600.000
+          </div>
+
+          <div class="tax-layout">
+            <!-- Form nhập liệu -->
+            <form class="exercise-form">
+              <div class="form-group">
+                <label for="txtHoTenThue"> Họ và tên </label>
+
+                <input
+                  id="txtHoTenThue"
+                  type="text"
+                  placeholder="Nhập họ và tên"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="txtTongThuNhapNam"> Tổng thu nhập năm (VNĐ) </label>
+
+                <input
+                  id="txtTongThuNhapNam"
+                  type="number"
+                  min="0"
+                  step="1000000"
+                  placeholder="Ví dụ: 120000000"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="txtSoNguoiPhuThuoc"> Số người phụ thuộc </label>
+
+                <input
+                  id="txtSoNguoiPhuThuoc"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="Nhập số người phụ thuộc"
+                />
+              </div>
+
+              <button
+                id="btnTinhThueThuNhap"
+                class="exercise-button"
+                type="submit"
+              >
+                Tính thuế
+              </button>
+            </form>
+
+            <!-- Bảng thuế suất -->
+            <div class="tax-rate-table">
+              <h3>Bảng thuế suất</h3>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Thu nhập chịu thuế</th>
+                    <th>Thuế suất</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>Đến 60 triệu</td>
+                    <td>5%</td>
+                  </tr>
+
+                  <tr>
+                    <td>Trên 60 đến 120 triệu</td>
+                    <td>10%</td>
+                  </tr>
+
+                  <tr>
+                    <td>Trên 120 đến 210 triệu</td>
+                    <td>15%</td>
+                  </tr>
+
+                  <tr>
+                    <td>Trên 210 đến 384 triệu</td>
+                    <td>20%</td>
+                  </tr>
+
+                  <tr>
+                    <td>Trên 384 đến 624 triệu</td>
+                    <td>25%</td>
+                  </tr>
+
+                  <tr>
+                    <td>Trên 624 đến 960 triệu</td>
+                    <td>30%</td>
+                  </tr>
+
+                  <tr>
+                    <td>Trên 960 triệu</td>
+                    <td>35%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Kết quả -->
+          <div id="txtKetQuaThueThuNhap" class="exercise-result">
+            Kết quả sẽ hiển thị tại đây
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Nút trở về đầu trang -->
     <button
       id="back-to-top-button"

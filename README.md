@@ -9,3 +9,11 @@
 // Input: #txtTenKhachHang, #txtSoKw
 // Button: #btnTinhTienDien
 // Output: #txtKetQuaTienDien
+
+// BÀI 3: TÍNH THUẾ THU NHẬP CÁ NHÂN
+// Input:
+// #txtHoTenThue
+// #txtTongThuNhapNam
+// #txtSoNguoiPhuThuoc
+// Button: #btnTinhThueThuNhap
+// Output: #txtKetQuaThueThuNhap
