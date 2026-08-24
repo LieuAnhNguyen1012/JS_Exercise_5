@@ -3,8 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Bài tập JavaScript quản lý tuyển sinh." />
-    <title>Quản lý tuyển sinh</title>
+    <meta
+      name="description"
+      content="Bài tập JavaScript về tuyển sinh, tiền điện, thuế thu nhập và tiền cáp."
+    />
+    <title>Bài tập JavaScript Buổi 4</title>
 
     <link rel="stylesheet" href="./css/style.css" />
   </head>
@@ -19,7 +22,7 @@
       </div>
     </section>
 
-    <!-- Bài tập quản lý tuyển sinh -->
+    <!-- Bài tập 1: Quản lý tuyển sinh -->
     <section class="exercise exercise-admission">
       <div class="container">
         <div class="exercise-content">
@@ -124,29 +127,35 @@
           </form>
 
           <!-- Kết quả -->
-          <div id="txtKetQuaTuyenSinh" class="exercise-result">
+          <div
+            id="txtKetQuaTuyenSinh"
+            class="exercise-result"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             Kết quả sẽ hiển thị tại đây
           </div>
 
           <!-- Bảng điểm ưu tiên -->
-          <div class="priority-table">
-            <h3>Bảng điểm ưu tiên</h3>
+          <div class="table-card priority-table">
+            <h3 id="priority-table-title">Bảng điểm ưu tiên</h3>
 
-            <table>
+            <table class="data-table" aria-labelledby="priority-table-title">
               <thead>
                 <tr>
-                  <th colspan="3">Khu vực</th>
-                  <th colspan="4">Đối tượng</th>
+                  <th colspan="3" scope="colgroup">Khu vực</th>
+                  <th colspan="4" scope="colgroup">Đối tượng</th>
                 </tr>
 
                 <tr>
-                  <th>A</th>
-                  <th>B</th>
-                  <th>C</th>
-                  <th>0</th>
-                  <th>1</th>
-                  <th>2</th>
-                  <th>3</th>
+                  <th scope="col">A</th>
+                  <th scope="col">B</th>
+                  <th scope="col">C</th>
+                  <th scope="col">0</th>
+                  <th scope="col">1</th>
+                  <th scope="col">2</th>
+                  <th scope="col">3</th>
                 </tr>
               </thead>
 
@@ -180,7 +189,7 @@
             Nhập tên khách hàng và số điện đã sử dụng để tính tổng tiền điện.
           </p>
 
-          <div class="electricity-layout">
+          <div class="exercise-layout electricity-layout">
             <!-- Form nhập liệu -->
             <form class="exercise-form">
               <div class="form-group">
@@ -215,10 +224,10 @@
             </form>
 
             <!-- Bảng giá điện -->
-            <div class="electricity-price-list">
+            <div class="info-card electricity-price-list">
               <h3>Bảng giá điện</h3>
 
-              <ul>
+              <ul class="info-list">
                 <li>
                   <span>50 kW đầu</span>
                   <strong>500đ/kW</strong>
@@ -248,7 +257,13 @@
           </div>
 
           <!-- Kết quả -->
-          <div id="txtKetQuaTienDien" class="exercise-result">
+          <div
+            id="txtKetQuaTienDien"
+            class="exercise-result"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             Kết quả sẽ hiển thị tại đây
           </div>
         </div>
@@ -268,12 +283,12 @@
             Nhập thông tin cá nhân để tính số thuế thu nhập phải trả.
           </p>
 
-          <div class="tax-formula">
+          <div class="exercise-note tax-formula">
             Thu nhập chịu thuế = Tổng thu nhập năm − 4.000.000 − Số người phụ
             thuộc × 1.600.000
           </div>
 
-          <div class="tax-layout">
+          <div class="exercise-layout tax-layout">
             <!-- Form nhập liệu -->
             <form class="exercise-form">
               <div class="form-group">
@@ -320,14 +335,14 @@
             </form>
 
             <!-- Bảng thuế suất -->
-            <div class="tax-rate-table">
-              <h3>Bảng thuế suất</h3>
+            <div class="table-card tax-rate-table">
+              <h3 id="tax-rate-table-title">Bảng thuế suất</h3>
 
-              <table>
+              <table class="data-table" aria-labelledby="tax-rate-table-title">
                 <thead>
                   <tr>
-                    <th>Thu nhập chịu thuế</th>
-                    <th>Thuế suất</th>
+                    <th scope="col">Thu nhập chịu thuế</th>
+                    <th scope="col">Thuế suất</th>
                   </tr>
                 </thead>
 
@@ -372,7 +387,13 @@
           </div>
 
           <!-- Kết quả -->
-          <div id="txtKetQuaThueThuNhap" class="exercise-result">
+          <div
+            id="txtKetQuaThueThuNhap"
+            class="exercise-result"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             Kết quả sẽ hiển thị tại đây
           </div>
         </div>
@@ -392,7 +413,7 @@
             Nhập thông tin khách hàng để tính hóa đơn tiền cáp.
           </p>
 
-          <div class="cable-layout">
+          <div class="exercise-layout cable-layout">
             <!-- Form nhập liệu -->
             <form class="exercise-form">
               <div class="form-group">
@@ -449,10 +470,10 @@
 
             <!-- Bảng giá -->
             <div class="cable-price-grid">
-              <div class="cable-price-card">
+              <div class="info-card cable-price-card">
                 <h3>Nhà dân</h3>
 
-                <ul>
+                <ul class="info-list">
                   <li>
                     <span>Phí hóa đơn</span>
                     <strong>$4.50</strong>
@@ -470,10 +491,10 @@
                 </ul>
               </div>
 
-              <div class="cable-price-card">
+              <div class="info-card cable-price-card">
                 <h3>Doanh nghiệp</h3>
 
-                <ul>
+                <ul class="info-list">
                   <li>
                     <span>Phí hóa đơn</span>
                     <strong>$15</strong>
@@ -499,7 +520,13 @@
           </div>
 
           <!-- Kết quả -->
-          <div id="txtKetQuaTienCap" class="exercise-result">
+          <div
+            id="txtKetQuaTienCap"
+            class="exercise-result"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             Kết quả sẽ hiển thị tại đây
           </div>
         </div>
