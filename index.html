@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Bài tập JavaScript quản lý tuyển sinh." />
+    <title>Quản lý tuyển sinh</title>
+
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <section class="site-header">
+      <div class="container">
+        <div class="site-header-content">
+          <h1>Bài tập JavaScript Buổi 4</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bài tập quản lý tuyển sinh -->
+    <section class="exercise exercise-admission">
+      <div class="container">
+        <div class="exercise-content">
+          <h2>
+            <span>01</span>
+            Quản lý tuyển sinh
+          </h2>
+
+          <p class="exercise-instruction">
+            Nhập điểm chuẩn, điểm 3 môn thi, khu vực và đối tượng để kiểm tra
+            kết quả tuyển sinh.
+          </p>
+
+          <form class="exercise-form">
+            <!-- Điểm chuẩn -->
+            <div class="form-group">
+              <label for="txtDiemChuan">Điểm chuẩn</label>
+
+              <input
+                id="txtDiemChuan"
+                type="number"
+                min="0"
+                max="30"
+                step="0.1"
+                placeholder="Nhập điểm chuẩn"
+              />
+            </div>
+
+            <!-- Điểm 3 môn -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="txtDiemMon1">Điểm môn 1</label>
+
+                <input
+                  id="txtDiemMon1"
+                  type="number"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  placeholder="Nhập điểm môn 1"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="txtDiemMon2">Điểm môn 2</label>
+
+                <input
+                  id="txtDiemMon2"
+                  type="number"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  placeholder="Nhập điểm môn 2"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="txtDiemMon3">Điểm môn 3</label>
+
+                <input
+                  id="txtDiemMon3"
+                  type="number"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  placeholder="Nhập điểm môn 3"
+                />
+              </div>
+            </div>
+
+            <!-- Khu vực và đối tượng -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="txtKhuVuc">Khu vực</label>
+
+                <select id="txtKhuVuc">
+                  <option value="">Chọn khu vực</option>
+                  <option value="X">X — Không ưu tiên</option>
+                  <option value="A">A — Cộng 2 điểm</option>
+                  <option value="B">B — Cộng 1 điểm</option>
+                  <option value="C">C — Cộng 0.5 điểm</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="txtDoiTuong">Đối tượng</label>
+
+                <select id="txtDoiTuong">
+                  <option value="">Chọn đối tượng</option>
+                  <option value="0">0 — Không ưu tiên</option>
+                  <option value="1">1 — Cộng 2.5 điểm</option>
+                  <option value="2">2 — Cộng 1.5 điểm</option>
+                  <option value="3">3 — Cộng 1 điểm</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Button -->
+            <button id="btnTinhTuyenSinh" class="exercise-button" type="submit">
+              Kiểm tra kết quả
+            </button>
+          </form>
+
+          <!-- Kết quả -->
+          <div id="txtKetQuaTuyenSinh" class="exercise-result">
+            Kết quả sẽ hiển thị tại đây
+          </div>
+
+          <!-- Bảng điểm ưu tiên -->
+          <div class="priority-table">
+            <h3>Bảng điểm ưu tiên</h3>
+
+            <table>
+              <thead>
+                <tr>
+                  <th colspan="3">Khu vực</th>
+                  <th colspan="4">Đối tượng</th>
+                </tr>
+
+                <tr>
+                  <th>A</th>
+                  <th>B</th>
+                  <th>C</th>
+                  <th>0</th>
+                  <th>1</th>
+                  <th>2</th>
+                  <th>3</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>2</td>
+                  <td>1</td>
+                  <td>0.5</td>
+                  <td>0</td>
+                  <td>2.5</td>
+                  <td>1.5</td>
+                  <td>1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bài tập 2: Tính tiền điện -->
+    <section class="exercise exercise-electricity">
+      <div class="container">
+        <div class="exercise-content">
+          <h2>
+            <span>02</span>
+            Tính tiền điện
+          </h2>
+
+          <p class="exercise-instruction">
+            Nhập tên khách hàng và số điện đã sử dụng để tính tổng tiền điện.
+          </p>
+
+          <div class="electricity-layout">
+            <!-- Form nhập liệu -->
+            <form class="exercise-form">
+              <div class="form-group">
+                <label for="txtTenKhachHang"> Tên khách hàng </label>
+
+                <input
+                  id="txtTenKhachHang"
+                  type="text"
+                  placeholder="Nhập tên khách hàng"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="txtSoKw"> Số điện tiêu thụ (kW) </label>
+
+                <input
+                  id="txtSoKw"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  placeholder="Nhập số kW"
+                />
+              </div>
+
+              <button
+                id="btnTinhTienDien"
+                class="exercise-button"
+                type="submit"
+              >
+                Tính tiền điện
+              </button>
+            </form>
+
+            <!-- Bảng giá điện -->
+            <div class="electricity-price-list">
+              <h3>Bảng giá điện</h3>
+
+              <ul>
+                <li>
+                  <span>50 kW đầu</span>
+                  <strong>500đ/kW</strong>
+                </li>
+
+                <li>
+                  <span>50 kW kế</span>
+                  <strong>650đ/kW</strong>
+                </li>
+
+                <li>
+                  <span>100 kW kế</span>
+                  <strong>850đ/kW</strong>
+                </li>
+
+                <li>
+                  <span>150 kW kế</span>
+                  <strong>1.100đ/kW</strong>
+                </li>
+
+                <li>
+                  <span>Còn lại</span>
+                  <strong>1.300đ/kW</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Kết quả -->
+          <div id="txtKetQuaTienDien" class="exercise-result">
+            Kết quả sẽ hiển thị tại đây
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nút trở về đầu trang -->
+    <button
+      id="back-to-top-button"
+      class="back-to-top"
+      type="button"
+      aria-label="Trở về đầu trang"
+    >
+      ↑
+    </button>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
