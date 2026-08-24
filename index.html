@@ -379,6 +379,133 @@
       </div>
     </section>
 
+    <!-- Bài tập 4: Tính tiền cáp -->
+    <section class="exercise exercise-cable">
+      <div class="container">
+        <div class="exercise-content">
+          <h2>
+            <span>04</span>
+            Tính tiền cáp
+          </h2>
+
+          <p class="exercise-instruction">
+            Nhập thông tin khách hàng để tính hóa đơn tiền cáp.
+          </p>
+
+          <div class="cable-layout">
+            <!-- Form nhập liệu -->
+            <form class="exercise-form">
+              <div class="form-group">
+                <label for="txtMaKhachHangCap"> Mã khách hàng </label>
+
+                <input
+                  id="txtMaKhachHangCap"
+                  type="text"
+                  placeholder="Nhập mã khách hàng"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="slLoaiKhachHangCap"> Loại khách hàng </label>
+
+                <select id="slLoaiKhachHangCap">
+                  <option value="">Chọn loại khách hàng</option>
+
+                  <option value="nha-dan">Nhà dân</option>
+
+                  <option value="doanh-nghiep">Doanh nghiệp</option>
+                </select>
+              </div>
+
+              <div id="connectionGroupCap" class="form-group cable-hidden">
+                <label for="txtSoKetNoiCap"> Số kết nối </label>
+
+                <input
+                  id="txtSoKetNoiCap"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="Nhập số kết nối"
+                  disabled
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="txtSoKenhCaoCap"> Số kênh cao cấp </label>
+
+                <input
+                  id="txtSoKenhCaoCap"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="Nhập số kênh cao cấp"
+                />
+              </div>
+
+              <button id="btnTinhTienCap" class="exercise-button" type="submit">
+                Tính tiền cáp
+              </button>
+            </form>
+
+            <!-- Bảng giá -->
+            <div class="cable-price-grid">
+              <div class="cable-price-card">
+                <h3>Nhà dân</h3>
+
+                <ul>
+                  <li>
+                    <span>Phí hóa đơn</span>
+                    <strong>$4.50</strong>
+                  </li>
+
+                  <li>
+                    <span>Phí dịch vụ</span>
+                    <strong>$20.50</strong>
+                  </li>
+
+                  <li>
+                    <span>Kênh cao cấp</span>
+                    <strong>$7.50/kênh</strong>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="cable-price-card">
+                <h3>Doanh nghiệp</h3>
+
+                <ul>
+                  <li>
+                    <span>Phí hóa đơn</span>
+                    <strong>$15</strong>
+                  </li>
+
+                  <li>
+                    <span>10 kết nối đầu</span>
+                    <strong>$75</strong>
+                  </li>
+
+                  <li>
+                    <span>Kết nối thêm</span>
+                    <strong>$5/kết nối</strong>
+                  </li>
+
+                  <li>
+                    <span>Kênh cao cấp</span>
+                    <strong>$50/kênh</strong>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kết quả -->
+          <div id="txtKetQuaTienCap" class="exercise-result">
+            Kết quả sẽ hiển thị tại đây
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Nút trở về đầu trang -->
     <button
       id="back-to-top-button"

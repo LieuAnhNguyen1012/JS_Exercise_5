@@ -17,3 +17,12 @@
 // #txtSoNguoiPhuThuoc
 // Button: #btnTinhThueThuNhap
 // Output: #txtKetQuaThueThuNhap
+
+// BÀI 4: TÍNH TIỀN CÁP
+// Input:
+// #txtMaKhachHangCap
+// #slLoaiKhachHangCap
+// #txtSoKetNoiCap
+// #txtSoKenhCaoCap
+// Button: #btnTinhTienCap
+// Output: #txtKetQuaTienCap

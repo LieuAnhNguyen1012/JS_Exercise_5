@@ -475,3 +475,105 @@ select {
     bottom: 15px;
   }
 }
+
+/* BÀI 4: TÍNH TIỀN CÁP */
+
+.exercise-cable {
+  padding-top: 0;
+}
+
+.exercise-cable .exercise-content h2 span {
+  background: #0891b2;
+}
+
+/* ẨN Ô SỐ KẾT NỐI */
+
+.cable-hidden {
+  display: none;
+}
+
+/* LAYOUT */
+
+.cable-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(420px, 1.2fr);
+  gap: 30px;
+  align-items: start;
+}
+
+/* BẢNG GIÁ */
+
+.cable-price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.cable-price-card {
+  padding: 20px;
+  background: #ecfeff;
+  border: 1px solid #a5f3fc;
+  border-radius: 14px;
+}
+
+.cable-price-card h3 {
+  margin-bottom: 15px;
+  color: #155e75;
+  font-size: 20px;
+}
+
+.cable-price-card ul {
+  list-style: none;
+}
+
+.cable-price-card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  color: #164e63;
+  border-bottom: 1px solid #a5f3fc;
+}
+
+.cable-price-card li:last-child {
+  border-bottom: none;
+}
+
+.cable-price-card strong {
+  color: #0e7490;
+  white-space: nowrap;
+}
+
+/* BUTTON */
+
+.exercise-cable .exercise-button {
+  background: linear-gradient(135deg, #0891b2, #0d9488);
+}
+
+.exercise-cable .exercise-button:hover {
+  box-shadow: 0 10px 20px rgba(8, 145, 178, 0.25);
+}
+
+/* RESULT */
+
+.exercise-cable .exercise-result {
+  color: #155e75;
+  background: #ecfeff;
+  border-left-color: #0891b2;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+  .cable-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .cable-price-grid {
+    grid-template-columns: 1fr;
+  }
+}

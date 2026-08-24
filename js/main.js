@@ -280,6 +280,137 @@ document.getElementById("btnTinhThueThuNhap").onclick = function (event) {
     " VNĐ";
 };
 
+// BÀI 4: TÍNH TIỀN CÁP
+function tinhTienCapNhaDan(soKenhCaoCap) {
+  var phiHoaDon = 4.5;
+  var phiDichVu = 20.5;
+  var phiKenhCaoCap = soKenhCaoCap * 7.5;
+
+  return phiHoaDon + phiDichVu + phiKenhCaoCap;
+}
+
+function tinhPhiKetNoiDoanhNghiep(soKetNoi) {
+  var phiKetNoi = 75;
+
+  if (soKetNoi > 10) {
+    phiKetNoi = 75 + (soKetNoi - 10) * 5;
+  }
+
+  return phiKetNoi;
+}
+
+function tinhTienCapDoanhNghiep(soKetNoi, soKenhCaoCap) {
+  var phiHoaDon = 15;
+
+  var phiKetNoi = tinhPhiKetNoiDoanhNghiep(soKetNoi);
+
+  var phiKenhCaoCap = soKenhCaoCap * 50;
+
+  return phiHoaDon + phiKetNoi + phiKenhCaoCap;
+}
+
+function capNhatONhapKetNoi() {
+  var loaiKhachHang = document.getElementById("slLoaiKhachHangCap").value;
+
+  var nhomKetNoi = document.getElementById("connectionGroupCap");
+
+  var soKetNoiInput = document.getElementById("txtSoKetNoiCap");
+
+  if (loaiKhachHang === "doanh-nghiep") {
+    nhomKetNoi.classList.remove("cable-hidden");
+    soKetNoiInput.disabled = false;
+  } else {
+    nhomKetNoi.classList.add("cable-hidden");
+    soKetNoiInput.disabled = true;
+    soKetNoiInput.value = "";
+  }
+}
+
+document.getElementById("slLoaiKhachHangCap").onchange = function () {
+  capNhatONhapKetNoi();
+};
+
+document.getElementById("btnTinhTienCap").onclick = function (event) {
+  event.preventDefault();
+
+  var maKhachHang = document.getElementById("txtMaKhachHangCap").value.trim();
+
+  var loaiKhachHang = document.getElementById("slLoaiKhachHangCap").value;
+
+  var soKetNoiInput = document.getElementById("txtSoKetNoiCap").value;
+
+  var soKenhInput = document.getElementById("txtSoKenhCaoCap").value;
+
+  var soKetNoi = Number(soKetNoiInput);
+  var soKenhCaoCap = Number(soKenhInput);
+
+  var ketQuaElement = document.getElementById("txtKetQuaTienCap");
+
+  if (maKhachHang === "") {
+    ketQuaElement.innerHTML = "Vui lòng nhập mã khách hàng.";
+    return;
+  }
+
+  if (loaiKhachHang === "") {
+    ketQuaElement.innerHTML = "Vui lòng chọn loại khách hàng.";
+    return;
+  }
+
+  if (
+    soKenhInput === "" ||
+    isNaN(soKenhCaoCap) ||
+    soKenhCaoCap < 0 ||
+    !Number.isInteger(soKenhCaoCap)
+  ) {
+    ketQuaElement.innerHTML = "Số kênh cao cấp không hợp lệ.";
+    return;
+  }
+
+  if (
+    loaiKhachHang === "doanh-nghiep" &&
+    (soKetNoiInput === "" ||
+      isNaN(soKetNoi) ||
+      soKetNoi <= 0 ||
+      !Number.isInteger(soKetNoi))
+  ) {
+    ketQuaElement.innerHTML = "Số kết nối không hợp lệ.";
+    return;
+  }
+
+  var tongTien = 0;
+  var tenLoaiKhachHang = "";
+
+  if (loaiKhachHang === "nha-dan") {
+    tongTien = tinhTienCapNhaDan(soKenhCaoCap);
+
+    tenLoaiKhachHang = "Nhà dân";
+  } else {
+    tongTien = tinhTienCapDoanhNghiep(soKetNoi, soKenhCaoCap);
+
+    tenLoaiKhachHang = "Doanh nghiệp";
+  }
+
+  var tienCapDaDinhDang = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(tongTien);
+
+  console.log("Mã khách hàng:", maKhachHang);
+  console.log("Loại khách hàng:", tenLoaiKhachHang);
+  console.log("Tổng tiền cáp:", tongTien);
+
+  ketQuaElement.innerHTML =
+    "Mã khách hàng: " +
+    maKhachHang +
+    " | Loại: " +
+    tenLoaiKhachHang +
+    " | Tiền cáp: " +
+    tienCapDaDinhDang;
+};
+
+// Ẩn ô số kết nối khi vừa tải trang
+capNhatONhapKetNoi();
+
 // NÚT TRỞ VỀ ĐẦU TRANG
 
 var backToTopButton = document.getElementById("back-to-top-button");
